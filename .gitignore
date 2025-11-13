@@ -9,8 +9,8 @@ wheels/
 # Virtual environments
 .venv
 
-data/animal/*
-data/registro/*
-data/viadeacesso/*
+backend/data/animal/*
+backend/data/registro/*
+backend/data/viadeacesso/*
 
 file.xml
