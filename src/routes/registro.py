@@ -16,3 +16,7 @@ def add():
 @registro_blueprint.get('/')
 def show_most_recent_track():
     return controller.show_most_recent_track()
+
+@registro_blueprint.get('/summary/<string:day>')
+def get_day_summary(day):
+    return controller.get_day_summary(day)

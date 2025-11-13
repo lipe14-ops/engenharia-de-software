@@ -1,4 +1,4 @@
-from flask import request
+from flask import request, Response
 from src.util import FILE_UPLOAD_ERROR_MESSAGE, FILE_UPLOAD_SUCCESS_MESSAGE
 
 class AnimalController:
@@ -10,6 +10,7 @@ class AnimalController:
 
         if self.service.is_valid(file):
             self.service.add(file)
-            return FILE_UPLOAD_SUCCESS_MESSAGE
+            return Response(FILE_UPLOAD_SUCCESS_MESSAGE, mimetype='application/xml')
         
-        return FILE_UPLOAD_ERROR_MESSAGE
+        return Response(FILE_UPLOAD_ERROR_MESSAGE, mimetype='application/xml') 
+    
