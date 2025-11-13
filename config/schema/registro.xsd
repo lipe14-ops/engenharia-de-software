@@ -5,7 +5,7 @@
       <xs:sequence>
         <xs:element name="identificadorAnimal" type="xs:string"/>
         <xs:element name="identificadorViaAcesso" type="xs:string"/>
-        <xs:element name="dataHora" type="xs:string"/>
+        <xs:element name="dataHora" type="xs:dateTime"/>
         <xs:element name="troca">
           <xs:complexType>
             <xs:sequence>

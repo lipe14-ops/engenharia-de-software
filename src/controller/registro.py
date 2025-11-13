@@ -13,3 +13,6 @@ class RegistroController:
             return FILE_UPLOAD_SUCCESS_MESSAGE
         
         return FILE_UPLOAD_ERROR_MESSAGE
+    
+    def show_most_recent_track(self):
+        return self.service.show_most_recent_track()

@@ -9,6 +9,10 @@ model = RegistroModel()
 service = RegistroService(model)
 controller = RegistroController(service)
 
-registro_blueprint.post('/')
+@registro_blueprint.post('/')
 def add():
     return controller.add()
+
+@registro_blueprint.get('/')
+def show_most_recent_track():
+    return controller.show_most_recent_track()
