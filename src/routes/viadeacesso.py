@@ -10,4 +10,6 @@ model = ViaDeAcessoModel()
 service = ViaDeAcessoService(model)
 controller = ViaDeAcessoController(service)
 
-viadeacesso_blueprint.post('/')(controller.add)
+@viadeacesso_blueprint.post('/')
+def add():
+    return controller.add()

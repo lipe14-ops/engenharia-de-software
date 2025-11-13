@@ -9,4 +9,6 @@ model = AnimalModel()
 service = AnimalService(model)
 controller = AnimalController(service)
 
-animal_blueprint.post('/')(controller.add)
+@animal_blueprint.post('/')
+def add():
+    return controller.add()

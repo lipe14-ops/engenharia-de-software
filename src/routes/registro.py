@@ -9,4 +9,6 @@ model = RegistroModel()
 service = RegistroService(model)
 controller = RegistroController(service)
 
-registro_blueprint.post('/')(controller.add)
+registro_blueprint.post('/')
+def add():
+    return controller.add()
