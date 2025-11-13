@@ -72,6 +72,47 @@ class RegistroService:
                 via_elem.append(registro_clone)
 
         return ET.tostring(raiz, encoding='utf-8', method='xml').decode('utf-8')
+    
+    def check_animal_transitions(self):
+
+        registros_tree = self.model.read_all()
+        root = registros_tree.getroot()
+
+        registros_por_animal = defaultdict(list)
+        for registro in root:
+            animal = registro.find('identificadorAnimal').text
+            date = datetime.strptime(registro.find('dataHora').text, "%Y-%m-%dT%H:%M:%S")
+
+            registros_por_animal[animal].append((date, registro))
+
+        for registros_lista in registros_por_animal.values():
+            registros_lista.sort(key=lambda x: x[0])
+
+        raiz = ET.Element('verificacaoTransicoes')
+
+        for animal, registros_lista in registros_por_animal.items():
+            animal_elem = ET.SubElement(raiz, 'animal', {'id': animal})
+            alerta_flag = False
+            ultimo_para = None
+
+            for _, registro in registros_lista:
+                troca = registro.find('troca')
+                de_amb = troca.find('de').text
+                para_amb = troca.find('para').text
+
+                if ultimo_para and de_amb != ultimo_para:
+                    alerta_elem = ET.SubElement(animal_elem, 'alerta', {'tipo': 'fuga'})
+                    alerta_elem.text = f"Transição inválida: de '{de_amb}' para '{para_amb}' em {registro.find('dataHora').text}"
+                    alerta_flag = True
+
+                ultimo_para = para_amb
+
+            if not alerta_flag:
+                alerta_elem = ET.SubElement(animal_elem, 'alerta', {'tipo': 'ok'})
+                alerta_elem.text = "Todas as transições válidas"
+
+        return ET.tostring(raiz, encoding='utf-8', method='xml').decode('utf-8')
+
 
     def is_valid(self, file):
         return valid_schema('./config/schema/registro.xsd', file)

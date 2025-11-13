@@ -21,3 +21,6 @@ class RegistroController:
     def get_day_summary(self, day):
         day_target = datetime.strptime(day, "%Y-%m-%d")
         return Response(self.service.get_day_summary(day_target), mimetype='application/xml') 
+    
+    def check_animal_transitions(self):
+        return Response(self.service.check_animal_transitions(), mimetype='application/xml')
