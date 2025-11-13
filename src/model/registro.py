@@ -1,6 +1,8 @@
-class RegistroModel:
-    def __init__(self) -> None:
-        self.database = []
+from src.util import gerar_string_aleatoria
 
-    def add(self, registro):
-        self.database.append(registro)
+class RegistroModel:
+
+    def add(self, file):
+        filepath = './data' + '/registro/' + gerar_string_aleatoria(20) + ".xml"
+        file.save(filepath)
+

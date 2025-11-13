@@ -1,4 +1,5 @@
 from apiflask import APIBlueprint
+
 from src.controller.viadeacesso import ViaDeAcessoController
 from src.service.viadeacesso import ViaDeAcessoService
 from src.model.viadeacesso import ViaDeAcessoModel
@@ -9,4 +10,4 @@ model = ViaDeAcessoModel()
 service = ViaDeAcessoService(model)
 controller = ViaDeAcessoController(service)
 
-viadeacesso_blueprint.route('/', methods=['POST'])(controller.add)
+viadeacesso_blueprint.post('/')(controller.add)

@@ -9,4 +9,4 @@ model = AnimalModel()
 service = AnimalService(model)
 controller = AnimalController(service)
 
-animal_blueprint.route('/', methods=['POST'])(controller.add)
+animal_blueprint.post('/')(controller.add)

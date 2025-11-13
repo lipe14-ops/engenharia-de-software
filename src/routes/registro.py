@@ -9,4 +9,4 @@ model = RegistroModel()
 service = RegistroService(model)
 controller = RegistroController(service)
 
-registro_blueprint.route('/', methods=['POST'])(controller.add)
+registro_blueprint.post('/')(controller.add)

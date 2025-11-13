@@ -1,6 +1,7 @@
-class AnimalModel:
-    def __init__(self):
-        self.database = []
+from src.util import gerar_string_aleatoria
 
-    def add(self, animal):
-        self.database.append(animal)
+class AnimalModel:
+
+    def add(self, file):
+        filepath = './data' + '/animal/' + gerar_string_aleatoria(20) + ".xml"
+        file.save(filepath)
