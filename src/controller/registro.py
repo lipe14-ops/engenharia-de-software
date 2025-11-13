@@ -11,16 +11,16 @@ class RegistroController:
 
         if self.service.is_valid(file):
             self.service.add(file)
-            return Response(FILE_UPLOAD_SUCCESS_MESSAGE, mimetype='application/xml')
+            return Response(FILE_UPLOAD_SUCCESS_MESSAGE, status=200, mimetype='application/xml')
         
-        return Response(FILE_UPLOAD_ERROR_MESSAGE, mimetype='application/xml') 
+        return Response(FILE_UPLOAD_ERROR_MESSAGE, status=400, mimetype='application/xml') 
     
     def show_most_recent_track(self):
-        return Response(self.service.show_most_recent_track(), mimetype='application/xml') 
+        return Response(self.service.show_most_recent_track(), status=200, mimetype='application/xml') 
     
     def get_day_summary(self, day):
         day_target = datetime.strptime(day, "%Y-%m-%d")
-        return Response(self.service.get_day_summary(day_target), mimetype='application/xml') 
+        return Response(self.service.get_day_summary(day_target), status=200, mimetype='application/xml') 
     
     def check_animal_transitions(self):
-        return Response(self.service.check_animal_transitions(), mimetype='application/xml')
+        return Response(self.service.check_animal_transitions(), status=200, mimetype='application/xml')

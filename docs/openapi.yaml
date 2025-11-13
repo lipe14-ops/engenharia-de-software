@@ -1,0 +1,109 @@
+info:
+  title: APIFlask
+  version: 0.1.0
+tags:
+- name: Animal
+- name: Registro
+- name: Viadeacesso
+servers:
+- url: http://127.0.0.1:5000/
+paths:
+  /animal/:
+    post:
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Successful response
+      tags:
+      - Animal
+      summary: adicionar animal
+      description: adiciona um novo animal base de arquivos.
+  /registro/:
+    get:
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Successful response
+      tags:
+      - Registro
+      summary: "mostrar localiza\xE7\xE3o"
+      description: "mostra a localiza\xE7\xE3o mais recente do animal."
+    post:
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Successful response
+      tags:
+      - Registro
+      summary: adicionar registro
+      description: adiciona um novo registro a base de arquivos.
+  /viadeacesso/:
+    post:
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Successful response
+      tags:
+      - Viadeacesso
+      summary: adicionar via de acesso
+      description: adiciona uma nova via de acesso a base de arquivos.
+  /registro/check_transition:
+    get:
+      parameters: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Successful response
+      tags:
+      - Registro
+      summary: "mostrar a validade das transi\xE7\xF5es"
+      description: "verifica se nenhum animal fugiu de seu s\xEDtio."
+  /registro/summary/{day}:
+    get:
+      parameters:
+      - in: path
+        name: day
+        schema:
+          type: string
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema: {}
+          description: Successful response
+        '404':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPError'
+          description: Not found
+      tags:
+      - Registro
+      summary: mostrar resumo
+      description: "mostra o resumo da movimenta\xE7\xE3o que ocorreu na fazenda em\
+        \ determinado dia."
+openapi: 3.0.3
+components:
+  schemas:
+    HTTPError:
+      properties:
+        detail:
+          type: object
+        message:
+          type: string
+      type: object

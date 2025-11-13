@@ -11,5 +11,6 @@ service = ViaDeAcessoService(model)
 controller = ViaDeAcessoController(service)
 
 @viadeacesso_blueprint.post('/')
+@viadeacesso_blueprint.doc(summary='adicionar via de acesso', description='adiciona uma nova via de acesso a base de arquivos.')
 def add():
     return controller.add()

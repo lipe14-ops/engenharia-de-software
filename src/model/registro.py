@@ -1,15 +1,16 @@
 from pathlib import Path
 from src.util import gerar_string_aleatoria
 import xml.etree.ElementTree as ET
+import os
 
 class RegistroModel:
 
     def add(self, file):
-        filepath = './data' + '/registro/' + gerar_string_aleatoria(20) + ".xml"
+        filepath = os.getenv('MODEL_PATH', './data') + '/registro/' + gerar_string_aleatoria(20) + ".xml"
         file.save(filepath)
 
     def read_all(self):
-        pasta = Path('./data') / 'registro'
+        pasta = Path(os.getenv('MODEL_PATH', './data')) / 'registro'
 
         raiz_unificada = ET.Element('registros')  
         for xml_path in pasta.glob('*.xml'):

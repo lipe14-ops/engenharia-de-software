@@ -2,6 +2,7 @@ from collections import defaultdict
 from datetime import datetime
 from src.util import valid_schema
 import xml.etree.ElementTree as ET
+import os
 
 class RegistroService:
     def __init__(self, model) -> None:
@@ -115,4 +116,4 @@ class RegistroService:
 
 
     def is_valid(self, file):
-        return valid_schema('./config/schema/registro.xsd', file)
+        return valid_schema(os.getenv('MODEL_REGISTRO_SCHEMA_PATH', './config/echema/registro.xsd'), file)

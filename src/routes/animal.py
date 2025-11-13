@@ -10,5 +10,6 @@ service = AnimalService(model)
 controller = AnimalController(service)
 
 @animal_blueprint.post('/')
+@animal_blueprint.doc(summary='adicionar animal', description='adiciona um novo animal base de arquivos.')
 def add():
     return controller.add()

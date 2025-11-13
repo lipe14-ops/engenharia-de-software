@@ -10,6 +10,6 @@ class ViaDeAcessoController:
 
         if self.service.is_valid(file):
             self.service.add(file)
-            return Response(FILE_UPLOAD_SUCCESS_MESSAGE, mimetype='application/xml')
+            return Response(FILE_UPLOAD_SUCCESS_MESSAGE, status=200, mimetype='application/xml')
         
-        return Response(FILE_UPLOAD_ERROR_MESSAGE, mimetype='application/xml') 
+        return Response(FILE_UPLOAD_ERROR_MESSAGE, status=400, mimetype='application/xml') 
