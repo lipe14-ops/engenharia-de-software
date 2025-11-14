@@ -10,7 +10,7 @@ class ViaDeAcessoService:
         self.model.add(via_de_acesso)
 
     def is_valid(self, file):
-        return valid_schema(os.getenv('MODEL_VIADEACESSO_SCHEMA_PATH', './config/echema/viadecesso.xsd'), file)
+        return valid_schema(os.getenv('MODEL_VIADEACESSO_SCHEMA_PATH', './config/schema/viadecesso.xsd'), file)
 
     def read_all(self, filtro):
         return ET.tostring(self.model.read_all(filtro).getroot(), encoding='utf-8', method='xml').decode('utf-8')

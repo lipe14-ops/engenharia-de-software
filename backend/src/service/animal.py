@@ -10,7 +10,7 @@ class AnimalService:
         self.model.add(model)
 
     def is_valid(self, file):
-        return valid_schema(os.getenv('MODEL_ANIMAL_SCHEMA_PATH', '/config/echema/animal.xsd'), file)
+        return valid_schema(os.getenv('MODEL_ANIMAL_SCHEMA_PATH', '/config/schema/animal.xsd'), file)
     
     def read_all(self, filtro):
         return ET.tostring(self.model.read_all(filtro).getroot(), encoding='utf-8', method='xml').decode('utf-8')

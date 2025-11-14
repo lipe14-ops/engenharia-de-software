@@ -2,6 +2,7 @@ from collections import defaultdict
 from datetime import datetime
 from src.util import valid_schema
 import xml.etree.ElementTree as ET
+from lxml import etree
 import os
 
 class RegistroService:
@@ -14,10 +15,10 @@ class RegistroService:
     def show_most_recent_track(self, filtro):
         animais = {}
         
-        registros = self.model.read_all()
+        registros = self.model.read_all(filtro)
 
         for registro in registros.getroot():
-            print(registro)
+            print(ET.tostring(registro))
             animal = registro.find('identificadorAnimal').text
             date = datetime.fromisoformat(registro.find('dataHora').text)
             
@@ -28,14 +29,14 @@ class RegistroService:
             if date.fromisoformat(animais[animal].find('dataHora').text) < date:
                 animais[animal] = registro
         
-        raiz = ET.Element('registros') 
+        raiz = etree.Element('registros') 
         for _, registro in animais.items():
             raiz.append(registro)
         
         return ET.tostring(raiz, encoding='utf-8', method='xml').decode('utf-8')
     
     def get_day_summary(self, target_date, filtro):
-        registros_tree = self.model.read_all()
+        registros_tree = self.model.read_all(filtro)
         root = registros_tree.getroot()
 
         contagem_por_area = defaultdict(int)
@@ -55,28 +56,28 @@ class RegistroService:
         for via, lista in animais_por_via.items():
             lista.sort(key=lambda x: x[0], reverse=True)
 
-        raiz = ET.Element('resumoDia', {'data': target_date.strftime("%Y-%m-%d")})
+        raiz = etree.Element('resumoDia', {'data': target_date.strftime("%Y-%m-%d")})
 
-        contagem_elem = ET.SubElement(raiz, 'quantidadePorVia')
+        contagem_elem = etree.SubElement(raiz, 'quantidadePorVia')
         for area, count in contagem_por_area.items():
-            area_elem = ET.SubElement(contagem_elem, 'area', {'nome': area.text})
+            area_elem = etree.SubElement(contagem_elem, 'area', {'nome': area.text})
             area_elem.text = str(count)
 
-        animais_elem = ET.SubElement(raiz, 'animaisPorVia')
+        animais_elem = etree.SubElement(raiz, 'animaisPorVia')
         for via, registros_lista in animais_por_via.items():
-            via_elem = ET.SubElement(animais_elem, 'via', {'nome': via})
+            via_elem = etree.SubElement(animais_elem, 'via', {'nome': via})
             for _, registro in registros_lista:
 
-                registro_clone = ET.Element('registro')
+                registro_clone = etree.Element('registro')
                 for child in registro:
                     registro_clone.append(child)
                 via_elem.append(registro_clone)
 
-        return ET.tostring(raiz, encoding='utf-8', method='xml').decode('utf-8')
+        return etree.tostring(raiz, encoding='utf-8', method='xml').decode('utf-8')
     
-    def check_animal_transitions(self):
+    def check_animal_transitions(self, filtro):
 
-        registros_tree = self.model.read_all()
+        registros_tree = self.model.read_all(filtro)
         root = registros_tree.getroot()
 
         registros_por_animal = defaultdict(list)
@@ -116,7 +117,7 @@ class RegistroService:
 
 
     def is_valid(self, file):
-        return valid_schema(os.getenv('MODEL_REGISTRO_SCHEMA_PATH', './config/echema/registro.xsd'), file)
+        return valid_schema(os.getenv('MODEL_REGISTRO_SCHEMA_PATH', './config/schema/registro.xsd'), file)
     
     def read_all(self, filtro):
         return ET.tostring(self.model.read_all(filtro).getroot(), encoding='utf-8', method='xml').decode('utf-8')

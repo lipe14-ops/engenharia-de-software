@@ -35,8 +35,7 @@ def get_filtro():
     return xpath_expr
 
 
-FILE_UPLOAD_SUCCESS_MESSAGE = """
-                <?xml version="1.0" encoding="UTF-8"?>
+FILE_UPLOAD_SUCCESS_MESSAGE = """<?xml version="1.0" encoding="UTF-8"?>
                 <Success>
                 <Code>SuccessXML</Code>
                 <Message>O arquivo enviado</Message>
@@ -44,8 +43,7 @@ FILE_UPLOAD_SUCCESS_MESSAGE = """
                 </Success>
                 """
 
-FILE_UPLOAD_ERROR_MESSAGE = """
-            <?xml version="1.0" encoding="UTF-8"?>
+FILE_UPLOAD_ERROR_MESSAGE = """<?xml version="1.0" encoding="UTF-8"?>
             <Error>
             <Code>InvalidXML</Code>
             <Message>O arquivo enviado não é válido</Message>
