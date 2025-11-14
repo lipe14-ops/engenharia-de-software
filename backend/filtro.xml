@@ -1,0 +1,3 @@
+<filtro>
+    <xpath>//animal[identificador='AN-001']</xpath>
+</filtro>

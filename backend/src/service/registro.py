@@ -11,7 +11,7 @@ class RegistroService:
     def add(self, registo):
         self.model.add(registo)
 
-    def show_most_recent_track(self):
+    def show_most_recent_track(self, filtro):
         animais = {}
         
         registros = self.model.read_all()
@@ -34,7 +34,7 @@ class RegistroService:
         
         return ET.tostring(raiz, encoding='utf-8', method='xml').decode('utf-8')
     
-    def get_day_summary(self, target_date):
+    def get_day_summary(self, target_date, filtro):
         registros_tree = self.model.read_all()
         root = registros_tree.getroot()
 
@@ -118,5 +118,5 @@ class RegistroService:
     def is_valid(self, file):
         return valid_schema(os.getenv('MODEL_REGISTRO_SCHEMA_PATH', './config/echema/registro.xsd'), file)
     
-    def read_all(self):
-        return ET.tostring(self.model.read_all().getroot(), encoding='utf-8', method='xml').decode('utf-8')
+    def read_all(self, filtro):
+        return ET.tostring(self.model.read_all(filtro).getroot(), encoding='utf-8', method='xml').decode('utf-8')

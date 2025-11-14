@@ -1,4 +1,5 @@
 from lxml import etree
+from flask import request
 import random
 import string
 
@@ -20,6 +21,18 @@ def valid_schema(schema, file):
         return True
     except:
         return False
+    
+def get_filtro():
+    xml_filtro_bytes = request.files["filtro"].read()
+
+    root_filtro = etree.fromstring(xml_filtro_bytes)
+
+    xpath_expr = root_filtro.xpath("string(//xpath)")
+
+    if not xpath_expr.strip():
+        xpath_expr = '//*'
+
+    return xpath_expr
 
 
 FILE_UPLOAD_SUCCESS_MESSAGE = """

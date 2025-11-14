@@ -1,5 +1,6 @@
 from flask import request, Response
-from src.util import FILE_UPLOAD_ERROR_MESSAGE, FILE_UPLOAD_SUCCESS_MESSAGE
+from src.util import FILE_UPLOAD_ERROR_MESSAGE, FILE_UPLOAD_SUCCESS_MESSAGE, get_filtro
+from lxml import etree
 
 class AnimalController:
     def __init__(self, service):
@@ -15,4 +16,5 @@ class AnimalController:
         return Response(FILE_UPLOAD_ERROR_MESSAGE, status=400, mimetype='application/xml') 
     
     def read_all(self):
-        return Response(self.service.read_all(), status=200, mimetype='application/xml')
+        filtro = get_filtro()
+        return Response(self.service.read_all(filtro), status=200, mimetype='application/xml')
