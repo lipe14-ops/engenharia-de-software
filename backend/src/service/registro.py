@@ -117,3 +117,6 @@ class RegistroService:
 
     def is_valid(self, file):
         return valid_schema(os.getenv('MODEL_REGISTRO_SCHEMA_PATH', './config/echema/registro.xsd'), file)
+    
+    def read_all(self):
+        return ET.tostring(self.model.read_all().getroot(), encoding='utf-8', method='xml').decode('utf-8')

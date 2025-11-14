@@ -13,3 +13,8 @@ controller = AnimalController(service)
 @animal_blueprint.doc(summary='adicionar animal', description='adiciona um novo animal base de arquivos.')
 def add():
     return controller.add()
+
+@animal_blueprint.get('/')
+@animal_blueprint.doc(summary='listar animais', description='lista todos os animais cadastrados.')
+def read_all():
+    return controller.read_all()

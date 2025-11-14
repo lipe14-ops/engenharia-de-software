@@ -14,3 +14,5 @@ class AnimalController:
         
         return Response(FILE_UPLOAD_ERROR_MESSAGE, status=400, mimetype='application/xml') 
     
+    def read_all(self):
+        return Response(self.service.read_all(), status=200, mimetype='application/xml')

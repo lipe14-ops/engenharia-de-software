@@ -24,3 +24,6 @@ class RegistroController:
     
     def check_animal_transitions(self):
         return Response(self.service.check_animal_transitions(), status=200, mimetype='application/xml')
+    
+    def read_all(self):
+        return Response(self.service.read_all(), status=200, mimetype='application/xml')
