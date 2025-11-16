@@ -11,14 +11,12 @@ class ViaDeAcessoModel:
 
     def read_all(self, filtro):
         pasta = Path(os.getenv('MODEL_PATH', './data')) / 'viadeacesso'
-
         raiz_unificada = etree.Element("viasdeacesso")
 
         for xml_path in pasta.glob("*.xml"):
             tree = etree.parse(str(xml_path))
-            root = tree.getroot()
-
-            elementos = root.xpath(filtro)
+            
+            elementos = tree.xpath(filtro)
 
             for elem in elementos:
                 raiz_unificada.append(elem)

@@ -23,16 +23,32 @@ def valid_schema(schema, file):
         return False
     
 def get_filtro():
-    xml_filtro_bytes = request.files["filtro"].read()
+    xml_filtro_string = None
+    xpath_expr = None
 
-    root_filtro = etree.fromstring(xml_filtro_bytes)
+    try:
+        if request.method == 'GET':
+            if 'filtro' in request.args:
+                xml_filtro_string = request.args.get('filtro')
 
-    xpath_expr = root_filtro.xpath("string(//xpath)")
+        elif request.method == 'POST':
+            if 'filtro' in request.files:
+                xml_filtro_bytes = request.files['filtro'].read()
+                if xml_filtro_bytes:
+                    xml_filtro_string = xml_filtro_bytes.decode('utf-8')
+        
+        if xml_filtro_string:
+            root_filtro = etree.fromstring(xml_filtro_string)
+            xpath_expr = root_filtro.xpath("string(//xpath)")
 
-    if not xpath_expr.strip():
-        xpath_expr = '//*'
+    except Exception as e:
+        print(f"Erro ao processar get_filtro: {e}")
+        pass 
 
-    return xpath_expr
+    if xpath_expr and xpath_expr.strip():
+        return xpath_expr
+    else:
+        return "//* "
 
 
 FILE_UPLOAD_SUCCESS_MESSAGE = """<?xml version="1.0" encoding="UTF-8"?>

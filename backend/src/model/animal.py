@@ -11,16 +11,15 @@ class AnimalModel:
     
     def read_all(self, filtro):
         pasta = Path(os.getenv('MODEL_PATH', './data')) / 'animal'
-
         raiz_unificada = etree.Element("animais")
 
         for xml_path in pasta.glob("*.xml"):
             tree = etree.parse(str(xml_path))
-            root = tree.getroot()
-
-            elementos = root.xpath(filtro)
+            
+            elementos = tree.xpath(filtro)
 
             for elem in elementos:
-                raiz_unificada.append(elem)
+                if elem.tag == 'animal':
+                    raiz_unificada.append(elem)
 
         return etree.ElementTree(raiz_unificada)

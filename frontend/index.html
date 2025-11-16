@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Fazenda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gestão de Fazenda</h1>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('animal')">Animais</button>
+            <button class="tab-btn" onclick="switchTab('registro')">Registros</button>
+            <button class="tab-btn" onclick="switchTab('via')">Vias de Acesso</button>
+        </div>
+
+        <div class="content">
+            <!-- Animal Section -->
+            <div id="animal" class="section active">
+                <div class="action-group">
+                    <h3>Listar Animais</h3>
+                    <div class="form-group">
+                        <label>Filtro XPath (opcional):</label>
+                        <input type="text" id="filtro-listar-animais" placeholder="Ex: //animal[identificador='AN-001']">
+                    </div>
+                    <button onclick="listarAnimais()">Listar</button>
+                    <div id="response-listar-animais" class="response-area"></div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="action-group">
+                    <h3>Adicionar Animal</h3>
+                    <div class="form-group">
+                        <label>Identificador:</label>
+                        <input type="text" id="animal-identificador" placeholder="Ex: A001">
+                    </div>
+                    <div class="form-group">
+                        <label>Espécie:</label>
+                        <input type="text" id="animal-especie" placeholder="Ex: Bovino">
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição:</label>
+                        <input type="text" id="animal-descricao" placeholder="Ex: Vaca leiteira Holstein">
+                    </div>
+                    <button onclick="adicionarAnimal()">Adicionar</button>
+                    <div id="response-adicionar-animal" class="response-area"></div>
+                </div>
+            </div>
+
+            <!-- Registro Section -->
+            <div id="registro" class="section">
+                <div class="action-group">
+                    <h3>Listar Registros</h3>
+                    <div class="form-group">
+                        <label>Filtro XPath (opcional):</label>
+                        <input type="text" id="filtro-listar-registros" placeholder="Ex: //registro[identificadorAnimal='AN-001']">
+                    </div>
+                    <button onclick="listarRegistros()">Listar</button>
+                    <div id="response-listar-registros" class="response-area"></div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="action-group">
+                    <h3>Adicionar Registro</h3>
+                    <div class="form-group">
+                        <label>Identificador do Animal:</label>
+                        <input type="text" id="registro-animal" placeholder="Ex: A001">
+                    </div>
+                    <div class="form-group">
+                        <label>Identificador da Via de Acesso:</label>
+                        <input type="text" id="registro-via" placeholder="Ex: V001">
+                    </div>
+                    <div class="form-group">
+                        <label>Data e Hora:</label>
+                        <input type="datetime-local" id="registro-dataHora">
+                    </div>
+                    <div class="form-group">
+                        <label>Troca - De:</label>
+                        <input type="text" id="registro-de" placeholder="Ex: Pasto A">
+                    </div>
+                    <div class="form-group">
+                        <label>Troca - Para:</label>
+                        <input type="text" id="registro-para" placeholder="Ex: Pasto B">
+                    </div>
+                    <button onclick="adicionarRegistro()">Adicionar</button>
+                    <div id="response-adicionar-registro" class="response-area"></div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="action-group">
+                    <h3>Localização Mais Recente</h3>
+                    <button onclick="verLocalizacao()">Ver Localização</button>
+                    <div id="response-localizacao" class="response-area"></div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="action-group">
+                    <h3>Verificar Transições</h3>
+                    <button onclick="verificarTransicoes()">Verificar</button>
+                    <div id="response-transicoes" class="response-area"></div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="action-group">
+                    <h3>Resumo do Dia</h3>
+                    <div class="form-group">
+                        <input type="date" id="summaryDay">
+                    </div>
+                    <button onclick="verResumo()">Ver Resumo</button>
+                    <div id="response-resumo" class="response-area"></div>
+                </div>
+            </div>
+
+            <!-- Via de Acesso Section -->
+            <div id="via" class="section">
+                <div class="action-group">
+                    <h3>Listar Vias de Acesso</h3>
+                    <div class="form-group">
+                        <label>Filtro XPath (opcional):</label>
+                        <input type="text" id="filtro-listar-vias" placeholder="Ex: //viaAcesso[estado='aberto']">
+                    </div>
+                    <button onclick="listarVias()">Listar</button>
+                    <div id="response-listar-vias" class="response-area"></div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="action-group">
+                    <h3>Adicionar Via de Acesso</h3>
+                    <div class="form-group">
+                        <label>Identificador:</label>
+                        <input type="text" id="via-identificador" placeholder="Ex: V001">
+                    </div>
+                    <div class="form-group">
+                        <label>Estado:</label>
+                        <select id="via-estado">
+                            <option value="aberto">Aberto</option>
+                            <option value="fechado">Fechado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ambiente 1:</label>
+                        <input type="text" id="via-ambiente1" placeholder="Ex: Pasto A">
+                    </div>
+                    <div class="form-group">
+                        <label>Ambiente 2:</label>
+                        <input type="text" id="via-ambiente2" placeholder="Ex: Pasto B">
+                    </div>
+                    <div class="form-group">
+                        <label>Animais Autorizados (separados por vírgula):</label>
+                        <input type="text" id="via-animais" placeholder="Ex: A001, A002, A003">
+                    </div>
+                    <button onclick="adicionarVia()">Adicionar</button>
+                    <div id="response-adicionar-via" class="response-area"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

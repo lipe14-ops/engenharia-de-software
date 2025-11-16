@@ -1,4 +1,5 @@
 from apiflask import APIFlask
+from flask_cors import CORS
 from src.routes.animal import animal_blueprint
 from src.routes.registro import registro_blueprint
 from src.routes.viadeacesso import viadeacesso_blueprint
@@ -7,6 +8,7 @@ from dotenv import load_dotenv
 load_dotenv(dotenv_path="./config/env/.env")
 
 app = APIFlask(__name__)
+CORS(app)
 
 app.config['SPEC_FORMAT'] = 'yaml'
 app.config['SYNC_LOCAL_SPEC'] = True

@@ -3,6 +3,7 @@ from datetime import datetime
 from src.util import valid_schema
 import xml.etree.ElementTree as ET
 from lxml import etree
+import copy
 import os
 
 class RegistroService:
@@ -36,6 +37,12 @@ class RegistroService:
         return ET.tostring(raiz, encoding='utf-8', method='xml').decode('utf-8')
     
     def get_day_summary(self, target_date, filtro):
+        """
+        Gera um relatório de fluxo para uma data específica (RF4).
+        - Calcula o saldo de animais por local.
+        - Lista os animais que passaram por cada via, ordenados pelo mais recente.
+        """
+        
         registros_tree = self.model.read_all(filtro)
         root = registros_tree.getroot()
 
@@ -43,34 +50,50 @@ class RegistroService:
         animais_por_via = defaultdict(list)
 
         for registro in root:
-            date = datetime.strptime(registro.find('dataHora').text, "%Y-%m-%dT%H:%M:%S")
-            if date.date() != target_date.date():
+            try:
+                data_str = registro.find('dataHora').text
+                if not data_str:
+                    continue 
+                date = datetime.strptime(data_str, "%Y-%m-%dT%H:%M:%S")
+            except (ValueError, TypeError, AttributeError):
+                continue
+
+            if date.date() != target_date:
                 continue
 
             troca = registro.find('troca')
-            via = registro.find('identificadorViaAcesso').text
-            contagem_por_area[troca.find('para')] += 1
-            contagem_por_area[troca.find('de')] -= 1
+            via_tag = registro.find('identificadorViaAcesso')
+
+            if troca is None or via_tag is None or via_tag.text is None:
+                continue 
+
+            via = via_tag.text
+            para_tag = troca.find('para')
+            de_tag = troca.find('de')
+
+            if para_tag is None or de_tag is None or para_tag.text is None or de_tag.text is None:
+                continue
+
+            contagem_por_area[para_tag.text] += 1
+            contagem_por_area[de_tag.text] -= 1
+
             animais_por_via[via].append((date, registro))
 
         for via, lista in animais_por_via.items():
             lista.sort(key=lambda x: x[0], reverse=True)
-
+        
         raiz = etree.Element('resumoDia', {'data': target_date.strftime("%Y-%m-%d")})
 
         contagem_elem = etree.SubElement(raiz, 'quantidadePorVia')
         for area, count in contagem_por_area.items():
-            area_elem = etree.SubElement(contagem_elem, 'area', {'nome': area.text})
+            area_elem = etree.SubElement(contagem_elem, 'area', {'nome': area})
             area_elem.text = str(count)
 
         animais_elem = etree.SubElement(raiz, 'animaisPorVia')
         for via, registros_lista in animais_por_via.items():
             via_elem = etree.SubElement(animais_elem, 'via', {'nome': via})
             for _, registro in registros_lista:
-
-                registro_clone = etree.Element('registro')
-                for child in registro:
-                    registro_clone.append(child)
+                registro_clone = copy.deepcopy(registro)
                 via_elem.append(registro_clone)
 
         return etree.tostring(raiz, encoding='utf-8', method='xml').decode('utf-8')

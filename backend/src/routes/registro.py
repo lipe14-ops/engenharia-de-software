@@ -22,6 +22,7 @@ def show_most_recent_track():
 @registro_blueprint.get('/summary/<string:day>')
 @registro_blueprint.doc(summary='mostrar resumo', description='mostra o resumo da movimentação que ocorreu na fazenda em determinado dia.')
 def get_day_summary(day):
+    print(day)
     return controller.get_day_summary(day)
 
 @registro_blueprint.get('/check_transition')
